@@ -1,7 +1,7 @@
 const { Router } = require("express");
 const { requireAdmin, requireAllowedOrigin } = require("../middleware/auth");
 const { createLinkLimiter } = require("../middleware/rateLimit");
-const generateCode = require("../utils/generateCode");
+const createGeneratedLink = require("../utils/createGeneratedLink");
 const { escapeRegExp, validateCustomCode, validateHttpUrl } = require("../utils/validate");
 
 function serializeLink(link, baseUrl) {
@@ -57,23 +57,15 @@ function createLinksRouter({ Link, baseUrl, allowedOrigins }) {
       }
     }
 
-    // A unique database index is authoritative; retry the extremely unlikely
-    // collision rather than returning a link that could belong to someone else.
-    for (let attempt = 0; attempt < 5; attempt += 1) {
-      try {
-        const created = await Link.create({
-          originalUrl: urlResult.value,
-          shortCode: generateCode()
-        });
-        return res.status(201).json({ link: serializeLink(created, baseUrl) });
-      } catch (error) {
-        if (!isDuplicateKey(error)) {
-          return next(error);
-        }
+    try {
+      const created = await createGeneratedLink(Link, urlResult.value);
+      return res.status(201).json({ link: serializeLink(created, baseUrl) });
+    } catch (error) {
+      if (error.code === "SHORT_CODE_GENERATION_FAILED") {
+        return res.status(503).json({ error: error.message });
       }
+      return next(error);
     }
-
-    return res.status(503).json({ error: "A short code could not be generated. Please try again." });
   });
 
   router.get("/", async (req, res, next) => {

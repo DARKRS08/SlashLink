@@ -8,6 +8,7 @@ export function initializeAuth({ onAuthenticated, onLoggedOut, notify }) {
   const errorMessage = document.querySelector("#login-error");
   const submitButton = form.querySelector('button[type="submit"]');
   const passwordToggle = document.querySelector(".password-toggle");
+  const apiUnavailableMessage = "The admin API could not be reached. Check LINKSNAP_API_ORIGIN in Vercel and confirm the backend is deployed.";
 
   function setBusy(busy) {
     submitButton.disabled = busy;
@@ -35,7 +36,7 @@ export function initializeAuth({ onAuthenticated, onLoggedOut, notify }) {
       if (session.authenticated) showApp();
       else showLogin();
     } catch {
-      showLogin("Could not reach LinkSnap. Check the API address and try again.");
+      showLogin(apiUnavailableMessage);
     }
   }
 
@@ -52,6 +53,8 @@ export function initializeAuth({ onAuthenticated, onLoggedOut, notify }) {
     } catch (error) {
       const message = error.status === 401
         ? "That password wasn’t accepted. Try again."
+        : error.code === "API_UNAVAILABLE"
+          ? apiUnavailableMessage
         : error.message || "Unable to sign in right now.";
       showLogin(message);
       passwordInput.focus();

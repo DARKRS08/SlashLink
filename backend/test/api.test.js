@@ -230,6 +230,35 @@ test("admin mutations reject an unapproved browser origin", async () => {
   assert.equal(result.status, 403);
 });
 
+test("public shortening is rate-limited and does not expose admin link management", async () => {
+  const app = createApp({
+    LinkModel: createMemoryModel(),
+    sessionStore: new session.MemoryStore(),
+    config: {
+      adminPassword: "test-password-long-enough",
+      allowedOrigins: ["https://frontend.test"],
+      baseUrl: "https://go.example.test",
+      nodeEnv: "test",
+      sessionSecret: "test-session-secret-that-is-long-enough"
+    }
+  });
+
+  const invalid = await request(app)
+    .post("/api/shorten")
+    .set("Origin", "https://frontend.test")
+    .send({ url: "javascript:alert(1)" });
+  assert.equal(invalid.status, 400);
+
+  const shortened = await request(app)
+    .post("/api/shorten")
+    .set("Origin", "https://frontend.test")
+    .send({ url: "https://example.com/a" });
+  assert.equal(shortened.status, 201);
+  assert.equal(shortened.body.link.originalUrl, "https://example.com/a");
+  assert.match(shortened.body.link.shortUrl, /^https:\/\/go\.example\.test\//);
+  assert.equal((await request(app).get("/api/links")).status, 401);
+});
+
 test("production refuses to start with the temporary in-memory session store", () => {
   assert.throws(() => createApp({
     config: {

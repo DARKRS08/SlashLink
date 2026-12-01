@@ -2,13 +2,14 @@
 
 **Your links. Shorter. Smarter.**
 
-LinkSnap is a lightweight URL shortener with a private admin dashboard, custom aliases, MongoDB-backed link storage, and aggregate click analytics. The frontend uses plain HTML, CSS, and vanilla JavaScript; the API uses Express and Mongoose.
+LinkSnap is a lightweight URL shortener with a public landing page, a private admin dashboard, custom aliases, MongoDB-backed link storage, and aggregate click analytics. The public shortener creates generated links; custom aliases and link management remain in the protected admin dashboard. The frontend uses plain HTML, CSS, and vanilla JavaScript; the API uses Express and Mongoose.
 
-> This repository is prepared for local setup and deployment. It is not deployed and does not include production credentials.
+> Deployment state and environment variables are managed by your hosting accounts and are not stored in this repository.
 
 ## Features
 
 - Shorten HTTP and HTTPS links, with optional custom codes
+- Public homepage at `/` and private admin sign-in/dashboard at `/admin`
 - Private dashboard protected by a server-validated admin password and revocable, HTTP-only server-side session
 - Manage, search, sort, copy, open, and delete links
 - Click totals and last-clicked timestamps recorded during redirects
@@ -28,14 +29,20 @@ LinkSnap is a lightweight URL shortener with a private admin dashboard, custom a
 ```text
 frontend/
   404.html
+  admin/index.html
   config.js
   index.html
-  css/style.css
+  vercel.mjs
+  css/
+    home.css
+    style.css
   js/
     api.js
     app.js
     auth.js
     dashboard.js
+    home.js
+  test/routing.test.js
 backend/
   app.js
   server.js
@@ -105,7 +112,7 @@ In a second terminal from the repository root:
 npx serve frontend -l 5173
 ```
 
-Open `http://localhost:5173`. The frontend's `frontend/config.js` automatically targets `http://localhost:5000` when served at `http://localhost:5173`. For another local frontend origin, set `API_BASE_URL` in that file to the backend origin. The backend already allows the `http://localhost:5173` origin shown in `.env.example`.
+Open `http://localhost:5173` for the public homepage or `http://localhost:5173/admin` for the admin sign-in and dashboard. The frontend's `frontend/config.js` automatically targets `http://localhost:5000` only when served from the local development host on port `5173`. For another local frontend origin, set `configuredApiBase` in that file to the backend origin. The backend already allows the `http://localhost:5173` origin shown in `.env.example`.
 
 ## Tests
 
@@ -116,7 +123,13 @@ cd backend
 npm test
 ```
 
-These tests exercise authentication, session revocation, URL rejection, custom-code conflicts, creation, click tracking and redirect, stats, deletion, and origin validation using an in-memory link model and session store. They do not replace an end-to-end check against your own MongoDB deployment.
+These tests exercise authentication, session revocation, URL rejection, custom-code conflicts, public shortening, click tracking and redirect, stats, deletion, and origin validation using an in-memory link model and session store. They do not replace an end-to-end check against your own MongoDB deployment.
+
+Run frontend route, Vercel configuration, and API-connectivity checks from the repository root:
+
+```powershell
+node --test frontend/test/*.test.js
+```
 
 ## API
 
@@ -125,6 +138,7 @@ All administrative endpoints require the HTTP-only admin session cookie. Send JS
 | Method | Endpoint | Access | Purpose |
 | --- | --- | --- | --- |
 | `GET` | `/health` | Public | Service health |
+| `POST` | `/api/shorten` | Public, rate-limited | Body: `{"url":"https://example.com"}`; creates a generated short link |
 | `GET` | `/api/auth/session` | Public | Check whether the current browser session is authenticated |
 | `POST` | `/api/auth/login` | Public, rate-limited | Body: `{"password":"..."}` |
 | `POST` | `/api/auth/logout` | Public | Clear the session |
@@ -161,12 +175,13 @@ Create a Node web service with:
 ### Frontend on Vercel
 
 1. Import the repository into Vercel and set the project root to `frontend`.
-2. In `frontend/vercel.json`, replace `https://your-service.onrender.com` with your Render backend origin. The rewrite keeps browser API calls same-origin, which avoids relying on third-party cookies. Keep `API_BASE_URL` empty in `frontend/config.js`.
-3. Add the exact deployed frontend origin to Render's `FRONTEND_URL`.
-4. Confirm `BASE_URL` on Render is the public domain generated short links should use.
-5. Deploy both services, then open the Vercel site and test sign-in, link creation, redirect, click increments, and deletion.
+2. In Vercel Project Settings → Environment Variables, set `LINKSNAP_API_ORIGIN` to the backend's HTTPS origin only (for example, `https://your-service.onrender.com`, with no `/api` path). The `frontend/vercel.mjs` configuration uses it to proxy `/api/*` through the Vercel site, keeping session cookies same-origin.
+3. Leave `configuredApiBase` empty in `frontend/config.js` when using the Vercel proxy. If `LINKSNAP_API_ORIGIN` is not configured, the public page explains that the backend is not connected and does not claim to have created a link.
+4. Add the exact deployed frontend origin to Render's `FRONTEND_URL`.
+5. Confirm `BASE_URL` on Render is the public domain generated short links should use.
+6. After configuring the backend origin, redeploy the Vercel project and test the public shortener, `/admin`, sign-in, redirect, click increments, and deletion. Unmatched paths use the custom `404.html`.
 
-If you choose direct browser-to-Render API access instead of the Vercel rewrite, set `API_BASE_URL` in `frontend/config.js` to the backend origin and allow the Vercel origin in `FRONTEND_URL`. Production cookies use `Secure` and `SameSite=None`; browser third-party-cookie restrictions may still vary. Custom frontend/backend subdomains under the same registrable domain are another reliable option. CORS and origin checks must remain narrowly configured.
+For direct browser-to-Render API access instead of the Vercel proxy, set `configuredApiBase` in `frontend/config.js` to the backend origin and allow the Vercel origin in `FRONTEND_URL`. Production cookies use `Secure` and `SameSite=None`; browser third-party-cookie restrictions may vary. CORS and origin checks must remain narrowly configured.
 
 ## Security notes
 
@@ -174,6 +189,7 @@ If you choose direct browser-to-Render API access instead of the Vercel rewrite,
 - `SESSION_SECRET` signs the opaque session-ID cookie; authentication state is stored server-side in MongoDB's `linksnap_sessions` collection. Login rotates the session ID and logout deletes the stored session. Use a long, random secret and rotate it if exposed.
 - HTTPS is required in production for secure cookies.
 - URL schemes are revalidated by the API; redirects use only stored HTTP(S) destinations.
+- Public link creation only accepts validated HTTP(S) destinations and generated codes; link listing, analytics, custom aliases, and deletion stay behind admin authentication.
 - The short-code unique index is enforced by MongoDB, and custom aliases are checked against reserved paths.
 - API and sign-in attempts are rate-limited. The in-memory limiter uses request identity only for temporary throttling; visitor identity is not added to link analytics.
 - Click tracking stores only the aggregate count and last-clicked timestamp. This MVP does not implement accounts, teams, or per-user link ownership.

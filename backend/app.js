@@ -7,6 +7,7 @@ const Link = require("./models/Link");
 const { apiLimiter } = require("./middleware/rateLimit");
 const { createAuthRouter } = require("./routes/auth");
 const { createLinksRouter } = require("./routes/links");
+const { createShortenRouter } = require("./routes/shorten");
 const { createStatsRouter } = require("./routes/stats");
 const { createRedirectRouter } = require("./routes/redirect");
 
@@ -103,6 +104,7 @@ function createApp(options = {}) {
     adminPassword,
     allowedOrigins
   }));
+  app.use("/api/shorten", createShortenRouter({ Link: LinkModel, baseUrl }));
   app.use("/api/links", createLinksRouter({ Link: LinkModel, baseUrl, allowedOrigins }));
   app.use("/api/stats", createStatsRouter({ Link: LinkModel }));
   app.use("/", createRedirectRouter({ Link: LinkModel }));

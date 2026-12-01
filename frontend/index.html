@@ -4,203 +4,124 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#09090b">
-    <meta name="description" content="Create, manage, and track your shortened links with LinkSnap.">
+    <meta name="description" content="Turn long URLs into simple, shareable links with LinkSnap.">
     <title>LinkSnap — Your links. Shorter. Smarter.</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/home.css">
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
     <script src="/config.js"></script>
-    <script type="module" src="/js/app.js"></script>
+    <script type="module" src="/js/home.js"></script>
   </head>
-  <body>
-    <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
-
-    <main id="login-screen" class="login-screen">
-      <section class="login-card" aria-labelledby="login-title">
-        <a class="brand brand-login" href="/" aria-label="LinkSnap home">
+  <body class="public-home">
+    <header id="top" class="public-header">
+      <div class="public-nav">
+        <a class="brand" href="/" aria-label="LinkSnap home">
           <span class="brand-mark"><i data-lucide="link-2" aria-hidden="true"></i></span>
           <span>Link<span class="brand-accent">Snap</span></span>
         </a>
-        <p class="eyebrow">PRIVATE DASHBOARD</p>
-        <h1 id="login-title">Welcome back.</h1>
-        <p class="login-copy">Sign in to manage and track your shortened links.</p>
-        <form id="login-form" class="stack-form">
-          <label for="admin-password">Admin password</label>
-          <div class="password-wrap">
-            <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
-            <button class="icon-button password-toggle" type="button" aria-label="Show password" aria-pressed="false">
-              <i data-lucide="eye" aria-hidden="true"></i>
-            </button>
-          </div>
-          <p id="login-error" class="field-error" role="alert" hidden></p>
-          <button class="button button-primary button-full" type="submit">
-            <span class="button-label">Sign in</span><i data-lucide="arrow-right" aria-hidden="true"></i>
-          </button>
-        </form>
-        <p class="login-footnote"><i data-lucide="shield-check" aria-hidden="true"></i> Protected admin access</p>
+        <nav class="public-nav-links" aria-label="Main navigation">
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How it works</a>
+        </nav>
+        <a class="button button-secondary public-admin-link" href="/admin">
+          <i data-lucide="lock-keyhole" aria-hidden="true"></i>
+          <span>Admin sign in</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="public-hero" aria-labelledby="hero-title">
+        <div class="hero-orb hero-orb-one" aria-hidden="true"></div>
+        <div class="hero-orb hero-orb-two" aria-hidden="true"></div>
+        <div class="hero-content">
+          <div class="hero-badge"><span class="badge-dot"></span> A little less link, a lot more shareable</div>
+          <h1 id="hero-title">Your links.<br><span>Shorter. Smarter.</span></h1>
+          <p class="hero-description">Turn long URLs into clean, easy-to-share links. Create one in seconds, then see how it performs.</p>
+
+          <section class="shorten-card" aria-label="Create a short link">
+            <form id="public-shorten-form" class="public-shorten-form">
+              <label class="sr-only" for="public-url">Long URL to shorten</label>
+              <span class="public-input-icon"><i data-lucide="link-2" aria-hidden="true"></i></span>
+              <input id="public-url" name="url" type="url" inputmode="url" placeholder="Paste your long URL here..." autocomplete="url" maxlength="2048" required>
+              <button id="public-shorten-button" class="button button-primary" type="submit">
+                <span class="public-button-label">Shorten URL</span>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+              </button>
+            </form>
+            <p class="public-input-hint">Only HTTP and HTTPS links are supported.</p>
+
+            <div id="public-api-status" class="public-api-status" role="status" aria-live="polite">
+              <span class="status-indicator" aria-hidden="true"></span>
+              <span id="public-api-message">Checking the LinkSnap service…</span>
+            </div>
+
+            <div id="public-link-result" class="public-link-result" hidden>
+              <span class="result-icon"><i data-lucide="check" aria-hidden="true"></i></span>
+              <div class="result-copy">
+                <span>Your short link is ready</span>
+                <a id="public-short-url" href="#" target="_blank" rel="noopener noreferrer"></a>
+              </div>
+              <button id="public-copy-button" class="button button-secondary public-copy-button" type="button">
+                <i data-lucide="copy" aria-hidden="true"></i><span>Copy</span>
+              </button>
+            </div>
+          </section>
+          <p class="hero-privacy"><i data-lucide="shield-check" aria-hidden="true"></i> Simple links. Aggregate click counts. No visitor profiles.</p>
+        </div>
+        <a href="#features" class="scroll-cue" aria-label="Scroll to features"><i data-lucide="arrow-down" aria-hidden="true"></i></a>
       </section>
-      <span class="login-decoration login-decoration-one"></span>
-      <span class="login-decoration login-decoration-two"></span>
+
+      <section id="features" class="public-section features-section" aria-labelledby="features-title">
+        <div class="section-intro">
+          <p class="eyebrow">MADE TO SHARE</p>
+          <h2 id="features-title">The little details make a <span>big difference.</span></h2>
+          <p>Everything you need to make your links easier to share and easier to understand.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-icon"><i data-lucide="scan-line" aria-hidden="true"></i></span>
+            <h3>Clean, compact links</h3>
+            <p>Turn unwieldy URLs into short links that fit neatly in a message, post, or presentation.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon feature-icon-blue"><i data-lucide="chart-no-axes-column-increasing" aria-hidden="true"></i></span>
+            <h3>Useful click totals</h3>
+            <p>See aggregate click counts and last-clicked times for the links in your private dashboard.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon feature-icon-violet"><i data-lucide="shield-check" aria-hidden="true"></i></span>
+            <h3>Thoughtful by design</h3>
+            <p>Destinations are validated before redirecting. LinkSnap doesn’t build visitor profiles.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="public-section how-section" aria-labelledby="how-title">
+        <div class="how-copy">
+          <p class="eyebrow">THREE EASY STEPS</p>
+          <h2 id="how-title">Long link in.<br><span>Good link out.</span></h2>
+          <p>Skip the clutter and get back to what you wanted to share.</p>
+          <a class="text-link how-cta" href="#top">Make your first short link <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+        <ol class="steps-list">
+          <li><span class="step-number">01</span><div><h3>Paste your URL</h3><p>Start with any valid HTTP or HTTPS destination.</p></div><i data-lucide="clipboard-paste" aria-hidden="true"></i></li>
+          <li><span class="step-number">02</span><div><h3>Make it shorter</h3><p>LinkSnap creates a unique short link for you.</p></div><i data-lucide="wand-sparkles" aria-hidden="true"></i></li>
+          <li><span class="step-number">03</span><div><h3>Share and track</h3><p>Share it anywhere and check its click total later.</p></div><i data-lucide="send" aria-hidden="true"></i></li>
+        </ol>
+      </section>
     </main>
 
-    <div id="app-shell" class="app-shell" hidden>
-      <aside id="sidebar" class="sidebar">
-        <a class="brand" href="#dashboard" aria-label="LinkSnap dashboard">
-          <span class="brand-mark"><i data-lucide="link-2" aria-hidden="true"></i></span>
-          <span>Link<span class="brand-accent">Snap</span></span>
-        </a>
-        <p class="nav-caption">WORKSPACE</p>
-        <nav class="side-nav" aria-label="Main navigation">
-          <a class="nav-item active" href="#dashboard" data-section="dashboard"><i data-lucide="layout-dashboard" aria-hidden="true"></i><span>Dashboard</span></a>
-          <a class="nav-item" href="#links" data-section="links"><i data-lucide="link" aria-hidden="true"></i><span>Links</span><span id="nav-link-count" class="nav-count">0</span></a>
-          <a class="nav-item" href="#analytics" data-section="analytics"><i data-lucide="chart-no-axes-column-increasing" aria-hidden="true"></i><span>Analytics</span></a>
-          <a class="nav-item" href="#settings" data-section="settings"><i data-lucide="settings-2" aria-hidden="true"></i><span>Settings</span></a>
-        </nav>
-        <div class="sidebar-bottom">
-          <div class="sidebar-tip">
-            <span class="tip-icon"><i data-lucide="sparkles" aria-hidden="true"></i></span>
-            <p><strong>Keep it simple.</strong><br>One clean link at a time.</p>
-          </div>
-          <button id="logout-button" class="logout-button"><i data-lucide="log-out" aria-hidden="true"></i><span>Sign out</span></button>
-          <span class="sidebar-version">LINKSNAP · PRIVATE WORKSPACE</span>
-        </div>
-      </aside>
-
-      <div class="main-column">
-        <header class="topbar">
-          <button id="mobile-menu-button" class="icon-button mobile-menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
-            <i data-lucide="menu" aria-hidden="true"></i>
-          </button>
-          <div class="breadcrumb"><span>Workspace</span><i data-lucide="chevron-right" aria-hidden="true"></i><strong id="current-section-name">Dashboard</strong></div>
-          <div class="topbar-right">
-            <span class="connection-dot" aria-hidden="true"></span><span class="connection-label">Private workspace</span>
-            <span class="avatar" aria-hidden="true">L</span>
-          </div>
-        </header>
-
-        <main class="content">
-          <section id="dashboard" class="page-section">
-            <div class="page-heading">
-              <div>
-                <p class="eyebrow">YOUR LINK WORKSPACE</p>
-                <h1>Your links. <span>Shorter. Smarter.</span></h1>
-                <p class="section-description">Create, manage and track your shortened links.</p>
-              </div>
-              <div class="date-chip"><i data-lucide="calendar-days" aria-hidden="true"></i><span id="today-label"></span></div>
-            </div>
-
-            <div class="stats-grid" aria-label="Link overview">
-              <article class="stat-card">
-                <div class="stat-top"><span class="stat-label">Total links</span><span class="stat-icon teal"><i data-lucide="link-2" aria-hidden="true"></i></span></div>
-                <div class="stat-number" id="stat-total-links">—</div>
-                <p class="stat-foot"><span class="stat-neutral">●</span> All active links</p>
-              </article>
-              <article class="stat-card">
-                <div class="stat-top"><span class="stat-label">Total clicks</span><span class="stat-icon blue"><i data-lucide="mouse-pointer-click" aria-hidden="true"></i></span></div>
-                <div class="stat-number" id="stat-total-clicks">—</div>
-                <p class="stat-foot"><span class="stat-live">● Live</span> tracked redirects</p>
-              </article>
-              <article class="stat-card">
-                <div class="stat-top"><span class="stat-label">Avg. clicks per link</span><span class="stat-icon violet"><i data-lucide="chart-no-axes-column-increasing" aria-hidden="true"></i></span></div>
-                <div class="stat-number" id="stat-average-clicks">—</div>
-                <p class="stat-foot"><span class="stat-neutral">↗</span> Across your links</p>
-              </article>
-            </div>
-
-            <section class="panel create-panel" aria-labelledby="create-title">
-              <div class="panel-heading">
-                <div class="panel-title-icon"><i data-lucide="wand-sparkles" aria-hidden="true"></i></div>
-                <div><p class="eyebrow">MAKE IT SHORT</p><h2 id="create-title">Create a short link</h2></div>
-                <span class="secure-label"><i data-lucide="lock-keyhole" aria-hidden="true"></i> Private by default</span>
-              </div>
-              <form id="create-link-form" class="create-form">
-                <div class="field-group url-field">
-                  <label for="long-url">Destination URL</label>
-                  <div class="input-with-icon">
-                    <i data-lucide="globe-2" aria-hidden="true"></i>
-                    <input id="long-url" name="url" type="url" inputmode="url" placeholder="Paste your long URL here..." autocomplete="url" required maxlength="2048">
-                  </div>
-                  <p class="field-hint">Only secure HTTP and HTTPS links are supported.</p>
-                </div>
-                <div class="field-group alias-field">
-                  <label for="custom-alias">Custom alias <span class="optional-label">OPTIONAL</span></label>
-                  <div class="input-with-prefix"><span class="alias-prefix">/</span><input id="custom-alias" name="customCode" type="text" placeholder="your-link" autocomplete="off" minlength="3" maxlength="32" pattern="[A-Za-z0-9_-]{3,32}" aria-describedby="alias-hint"></div>
-                  <p id="alias-hint" class="field-hint">3–32 letters, numbers, - or _</p>
-                </div>
-                <button id="create-link-button" class="button button-primary create-button" type="submit"><span class="button-label">Shorten URL</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></button>
-              </form>
-              <div id="created-link" class="created-link" hidden>
-                <div class="created-check"><i data-lucide="check" aria-hidden="true"></i></div>
-                <div class="created-copy"><strong>Your link is ready</strong><span id="created-destination"></span></div>
-                <a id="created-short-url" class="created-url" href="#" target="_blank" rel="noopener noreferrer"></a>
-                <button id="copy-created-link" class="button button-secondary copy-created" type="button"><i data-lucide="copy" aria-hidden="true"></i><span>Copy</span></button>
-                <button id="dismiss-created-link" class="icon-button dismiss-created" type="button" aria-label="Dismiss created link"><i data-lucide="x" aria-hidden="true"></i></button>
-              </div>
-            </section>
-            <div class="dashboard-shortcut">
-              <span><i data-lucide="move-down-right" aria-hidden="true"></i> Your links, all in one place</span>
-              <a href="#links" data-section="links">Browse links <i data-lucide="arrow-right" aria-hidden="true"></i></a>
-            </div>
-          </section>
-
-          <section id="links" class="page-section lower-section">
-            <div class="section-heading-row">
-              <div><p class="eyebrow">YOUR LIBRARY</p><h2>Links <span id="links-heading-count" class="heading-count">0</span></h2><p class="section-description">Every short link you’ve created, in one place.</p></div>
-              <a class="button button-secondary small-button" href="#dashboard" data-section="dashboard"><i data-lucide="plus" aria-hidden="true"></i> Create link</a>
-            </div>
-            <section class="panel links-panel" aria-label="Link management">
-              <div class="table-toolbar">
-                <label class="search-box" for="link-search"><i data-lucide="search" aria-hidden="true"></i><input id="link-search" type="search" placeholder="Search links..." autocomplete="off"></label>
-                <label class="sort-select-wrap"><span class="sr-only">Sort links</span><i data-lucide="arrow-down-wide-narrow" aria-hidden="true"></i><select id="link-sort"><option value="newest">Newest first</option><option value="clicks">Most clicks</option></select></label>
-              </div>
-              <div class="table-wrap">
-                <table class="links-table">
-                  <thead><tr><th scope="col">SHORT LINK</th><th scope="col">DESTINATION</th><th scope="col">CLICKS</th><th scope="col">CREATED</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
-                  <tbody id="links-table-body"></tbody>
-                </table>
-                <div id="links-loading" class="table-state"><span class="spinner"></span><span>Loading your links…</span></div>
-                <div id="links-empty" class="table-state empty-state" hidden><span class="empty-icon"><i data-lucide="link-2-off" aria-hidden="true"></i></span><strong>No links yet</strong><span>Create your first shortened link to get started.</span><a href="#dashboard" data-section="dashboard" class="text-link">Create your first link <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
-                <div id="links-error" class="table-state error-state" hidden><i data-lucide="wifi-off" aria-hidden="true"></i><span>We couldn’t load your links.</span><button id="retry-links" class="text-link" type="button">Try again</button></div>
-                <div id="links-no-results" class="table-state" hidden><span>No links match your search.</span></div>
-              </div>
-              <div class="table-footer"><span id="table-result-count">Showing 0 links</span><span><i data-lucide="shield-check" aria-hidden="true"></i> Your link data is private</span></div>
-            </section>
-          </section>
-
-          <section id="analytics" class="page-section lower-section">
-            <div class="section-heading-row">
-              <div><p class="eyebrow">PERFORMANCE</p><h2>Analytics</h2><p class="section-description">A clear view of how your links are performing.</p></div>
-            </div>
-            <div class="analytics-grid">
-              <article class="panel analytics-total"><div class="analytics-total-head"><span class="stat-icon blue"><i data-lucide="mouse-pointer-click" aria-hidden="true"></i></span><span class="eyebrow">ALL-TIME CLICKS</span></div><strong id="analytics-total-clicks">—</strong><p>Clicks recorded across all active links.</p></article>
-              <article class="panel top-links-panel"><div class="top-links-header"><div><p class="eyebrow">THE MOST POPULAR</p><h3>Top links</h3></div><a href="#links" data-section="links" class="text-link">View all <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div><ol id="top-links-list" class="top-links-list"></ol><div id="top-links-empty" class="analytics-empty" hidden>No click activity yet. Share a link to start seeing results.</div></article>
-            </div>
-            <p class="privacy-note"><i data-lucide="shield-check" aria-hidden="true"></i> LinkSnap records click totals and last-clicked time only. It does not store visitor IP addresses or browser fingerprints.</p>
-          </section>
-
-          <section id="settings" class="page-section lower-section">
-            <div class="section-heading-row"><div><p class="eyebrow">WORKSPACE</p><h2>Settings</h2><p class="section-description">Your private LinkSnap workspace configuration.</p></div></div>
-            <div class="settings-grid">
-              <article class="panel settings-card"><span class="settings-icon"><i data-lucide="link-2" aria-hidden="true"></i></span><div><h3>Short link domain</h3><p>New short links use the public base URL configured on your backend.</p><code id="settings-base-url">Configured on the server</code></div></article>
-              <article class="panel settings-card"><span class="settings-icon"><i data-lucide="shield" aria-hidden="true"></i></span><div><h3>Admin access</h3><p>This dashboard is protected by a server-validated admin password and a secure session cookie.</p><span class="settings-status"><span class="connection-dot"></span> Authenticated</span></div></article>
-              <article class="panel settings-card"><span class="settings-icon"><i data-lucide="database" aria-hidden="true"></i></span><div><h3>Click data</h3><p>Aggregate click totals are saved with each link. No visitor identity data is collected.</p><span class="settings-status">Private analytics</span></div></article>
-            </div>
-          </section>
-          <footer class="page-footer"><span>© <span id="footer-year"></span> LinkSnap</span><span>Your links. Shorter. Smarter.</span></footer>
-        </main>
-      </div>
-      <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
-    </div>
-
-    <dialog id="delete-dialog" class="confirm-dialog" aria-labelledby="delete-title">
-      <form method="dialog" class="dialog-close-form"><button class="icon-button" aria-label="Close dialog"><i data-lucide="x" aria-hidden="true"></i></button></form>
-      <span class="dialog-warning"><i data-lucide="trash-2" aria-hidden="true"></i></span>
-      <p class="eyebrow">DELETE LINK</p>
-      <h2 id="delete-title">Are you sure?</h2>
-      <p>This short link will stop working and its click history will be removed. This can’t be undone.</p>
-      <div class="dialog-actions"><button id="cancel-delete" class="button button-secondary" type="button">Keep link</button><button id="confirm-delete" class="button button-danger" type="button"><span class="button-label">Delete link</span></button></div>
-    </dialog>
+    <footer class="public-footer">
+      <a class="brand" href="/" aria-label="LinkSnap home">
+        <span class="brand-mark"><i data-lucide="link-2" aria-hidden="true"></i></span>
+        <span>Link<span class="brand-accent">Snap</span></span>
+      </a>
+      <span>© <span id="public-footer-year"></span> LinkSnap. Your links. Shorter. Smarter.</span>
+      <a href="/admin">Admin sign in <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+    </footer>
   </body>
 </html>
